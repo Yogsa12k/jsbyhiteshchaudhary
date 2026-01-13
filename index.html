@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div{
+            background-color:pink;
+            height:90px;
+            width:300px;
+            margin:10px;
+        }
+    </style>
+</head>
+<body style="background-color: #212121;">
+    <div class="first">
+
+    </div>
+    <div class="second">
+
+    </div>
+
+    <div class="third">
+
+    </div>
+
+    <div class="fourth">
+
+    </div>
+
+    <script>
+
+        const newel = document.createElement('h1')
+        console.log(newel);
+        newel.setAttribute("class" , "echone");
+        newel.style.backgroundColor = "green";
+        newel.style.padding = "10px";
+        const value = document.createTextNode ("this is the text of echOne");
+        newel.appendChild(value)
+        document.body.append(newel)
+        const va = document.querySelector('div');
+        // va.append(newel)
+        
+
+        
+
+    </script>
+</body>
+</html>

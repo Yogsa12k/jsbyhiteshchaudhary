@@ -1,0 +1,24 @@
+button{
+    margin-left:120px;
+    font-size:20px;
+
+}
+ form{
+    font-size: 20px;
+    /* margin-left:90px; */
+ }
+ h1{
+    margin-left:90px;
+ }
+ 
+ .container{
+    border:2px solid black; 
+    border-radius: 10px;
+    width:40vw;
+    height:63vh;
+    margin-left:90px;
+    padding-left:10px;
+ }
+ #result{
+margin-top:15px;
+ }

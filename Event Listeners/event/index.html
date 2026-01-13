@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body style="background-color: #303030; color : white;">
+
+    <h2>images</h2>
+
+    <div>
+        <ul id="images">
+            <li> <img height="200" width="150" id="sher"
+                    src="https://images.unsplash.com/photo-1544985361-b420d7a77043?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8d2lsZCUyMGFuaW1hbHN8ZW58MHx8MHx8fDA%3D"
+                    alt=""></li>
+
+            <li> <img height="200" width="150" id="rabbit"
+                    src="https://headlines.peta.org/wp-content/uploads/2020/12/ACOM-VIV-Rabbit-Bunny-satyabrata-sm-u_kMWN-BWyU-unsplash-2-scaled.jpeg"
+                    alt=""></li>
+
+            <li> <img height="200" width="150" id="zebra"
+                    src="https://images.unsplash.com/photo-1598755257130-c2aaca1f061c?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                    alt="">
+            </li>
+
+            <li><a style="color:white" href="https://www.google.com">Google</a></li>
+        </ul>
+    </div>
+
+    <script>
+
+        let one;
+        let two;
+
+        one = document.getElementById('images');
+        two = document.getElementById('rabbit');
+
+        // this is called bubbling two events are in one id 
+        //whenever we click on rabbit picture this will call second event and then it will call first event
+        // after call rabbit's event if we want to stop the we use
+        // e.stopPropagation()            where e is parameter of function
+
+        // one.addEventListener('click' , (e) => {      // when user click on any image this event will call
+        //         console.log('clicked inside the ul');
+        // } , false);
+
+
+        // two.addEventListener('click', (e) => { // when user click on any image this event will call and ALSO call when
+        //     console.log('clicked on rabbit');  // user clicked on rabbit picture 
+        //     e.stopPropagation(); // it will stop to call first event after second called
+        // }, false)
+
+        // whenever user click on rabbit's picture second event call first because we target it with it's direct id that is rabbit
+
+
+
+        // one.addEventListener('click' , (e) => {      // when user click on any image this event will call
+        //         console.log('clicked inside the ul');
+        // } , true);
+
+
+        // two.addEventListener('click', (e) => { // when user click on any image this event will call and ALSO call when
+        //     console.log('clicked on rabbit');  // user clicked on rabbit picture 
+        // }, true)
+
+        // By doing propagation(third parameter) to true now it will call as line wise call first who came first according to the line
+
+
+
+        // IF WE WANT TO DELETE IMAGE BY CLICKING THEN
+        one.addEventListener('click', function (e) {
+            let removeit = e.target.parentNode;
+            console.log(e.target.tagName); // it will give the name of tag , our tag name is IMG
+            if (e.target.tagName === 'IMG') {// it will only delete the img not the li or other tag that has inside
+                console.log(e.target.id)                                                           // the ul
+                removeit.remove();
+            }
+        });
+
+    </script>
+</body>
+</html>

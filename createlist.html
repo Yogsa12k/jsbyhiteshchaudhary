@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="background-color: #212121; color:white;">
+    <ul class="language">
+        <li>JavaScript</li>
+    </ul>
+
+
+    <script>
+        function addlang(langName){
+            const selector = document.querySelector('.language');
+            const createdele = document.createElement('li');
+            createdele.innerHTML = `${langName}`
+            selector.append(createdele);
+        }
+        addlang("java")
+        addlang("cpp")
+        // this way of adding list is ok
+
+        //BUT we have on optimized way 
+        function addoptilang(langname){
+            const selector = document.querySelector('.language');
+            const createele = document.createElement('li');
+            createele.append(document.createTextNode(langname));
+            selector.append(createele);
+        }
+        addoptilang('python') 
+        addoptilang('Go') 
+        addoptilang('R') 
+
+        //Edit               -used replaceWith()
+        const firstlang = document.querySelector('li:first-child');
+        const nele = document.createElement('li');
+        nele.textContent = "Marvadi";
+        firstlang.replaceWith(nele)
+
+
+        //Edit               -used .remove()
+        const secondlang = document.querySelector('li:last-child');
+        secondlang.outerHTML = " <li> Gujrati</li>"
+    </script>
+</body>
+</html>

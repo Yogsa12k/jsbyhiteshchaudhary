@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="background-color: #232323; color:white;">
+    
+<h1>This is Echone1</h1>
+<button id="btn">STOP</button>
+
+
+<script>
+// this function will change the text after 3 seconnds
+// setTimeout((func) => {
+//     document.querySelector('h1').innerText = "Changed Text";
+// }, 3000);
+
+
+// ANOTHER WAY IS OF DOING SAME THING
+const anotherway = function(){
+    document.querySelector('h1').innerHTML = "Changed text";
+}
+const changeme = setTimeout(anotherway,3000);
+
+
+// 2. Same after five seconds body's background color will be changed
+// const bdy = function(){
+//     document.body.style.backgroundColor = "blue";
+// }
+// setTimeout( bdy , 5000); // change the bgcolor of body after five seconds
+
+
+// IF we want to stop the automatically having execution of setTimeout
+// WE CAN USE CLEARTIMEOUT()
+// we'll stop it while clicking a button
+
+document.getElementById('btn').addEventListener('click' , function(){
+    clearTimeout(changeme);
+    console.log('STOPPED')
+})
+// when someone press the button the settimeout will be stopped
+
+</script>
+</body>
+</html>

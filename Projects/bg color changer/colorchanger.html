@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <STYLE>
+            button{
+                padding: 20px;
+                margin: 20px 10px;
+            }
+    </STYLE>
+</head>
+<body>
+
+    <h2> CLICK START TO CHANGE THE BACKGROUND COLOR OF BODY</h2>
+    <H2> CLICK STOP TO STOP THE PROCESS !</H2>
+
+    <button id="start">Start</button>
+    <button id="stop">Stop</button>
+
+    <script>
+        let rand1,rand2,rand3;
+
+        function random(){
+            rand1 = Math.floor(Math.random() * 255 + 1)
+            // console.log(rand1)
+            rand2 = Math.floor(Math.random() * 255 + 1)
+            // console.log(rand2)
+            rand3 = Math.floor(Math.random() * 255 + 1)
+            // console.log(rand3)
+        }
+
+        let bdy = document.querySelector('body');
+        let start;
+            document.querySelector('#start').addEventListener('click' , function(){
+                
+                start = setInterval(function(){
+                random();
+                } , 500);
+
+                setInterval( function(){
+                bdy.style.backgroundColor = `rgb(${rand1} , ${rand2} , ${rand3})`
+                }  , 502) 
+                });
+            
+            // FOR STOPING CHANGING BG COLORS
+            document.getElementById('stop').addEventListener('click' , function(){
+                clearInterval(start);
+            });
+        
+        
+
+        </script>
+    </body>
+</html>

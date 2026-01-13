@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        img{
+            width:250px;
+            height:200px;
+        }
+        .con{
+            display:flex;
+            flex-direction: column;
+        }
+    </style>
+</head>
+<body>
+    <div class="con">
+
+        <img class="c" id="first" src="https://media.istockphoto.com/id/2197667911/photo/bighorn-sheep-1.webp?a=1&b=1&s=612x612&w=0&k=20&c=uto8QggDE6qUuGXc3TxTCaKRloj3lDClOfFm3QB1OiA=" alt="">
+        <img class= "c" id="second" src="https://media.istockphoto.com/id/2148595463/photo/african-elephant-in-wilderness-at-sunset.webp?a=1&b=1&s=612x612&w=0&k=20&c=-4PXJdiv-j71_hw3QlRWjW3UyNK0CtNS4kqfrJrdCIQ=" alt="">
+        <img class= "c" id="third" src="https://media.istockphoto.com/id/2168017480/photo/turtle-swimming-in-sea.webp?a=1&b=1&s=612x612&w=0&k=20&c=38j0SQDYEqfr7gNHZvroE4U5grl56EwxzVhbCuX_SeI=" alt="">
+        <img class= "c" id="fourth" src="https://media.istockphoto.com/id/2202263104/photo/guianan-cock-of-the-rock-guyana.webp?a=1&b=1&s=612x612&w=0&k=20&c=NTmUIUK2-jGAap7Tsv8mGw3GgNY0Aik8Kag14LbGOI0=" alt="">
+        <img class= "c" id="fifth" src="https://media.istockphoto.com/id/1786055466/photo/florida-manatee.webp?a=1&b=1&s=612x612&w=0&k=20&c=_jm05JNShhjThU6uBTpjbWzCKGcEa5NQXPs9B8zZAM4=" alt="">
+    </div>
+    <script>
+        let val = document.querySelectorAll('.c');
+        console.log(val);
+
+        val.forEach( (e) => {
+            e.addEventListener('click', function(el) {
+                let getel = el.target.tagName;
+                    let re = el.target.id;
+                    console.log(`${re} img removed`)
+                    let r = el.target.parentNode; // it will select the parent of img that is div
+                    
+
+                if(el.target.tagName === 'IMG'){
+                    r.removeChild(e); // it will remove div's child that is img
+                   }
+            })
+        })
+        
+    </script>
+</body>
+</html>

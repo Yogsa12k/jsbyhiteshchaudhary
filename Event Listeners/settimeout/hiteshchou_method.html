@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="background-color: #212121; color: white;">
+    <button id="start">Start</button>
+    <button id="stop">Stop</button>
+
+    <script>
+
+        function rancolor(){
+            let color = '#';
+            let range = "0123456789ABCDEF"
+            for(let i = 0; i<6; i++){
+                color += range[Math.floor(Math.random () *16)];
+            }
+            return color
+    }
+
+    // console.log(rancolor())
+
+
+let setstart;
+let star;
+    function starting(){
+        console.log('i am clicked')
+        
+
+        star = function value (){
+            document.body.style.backgroundColor = rancolor();
+        } 
+        setstart = setInterval(star ,1000)
+        
+    }
+
+
+
+function ending (){
+    clearInterval(setstart);
+}
+
+
+// rancolor();
+
+document.querySelector('#start').addEventListener( 'click' , starting);
+
+
+document.getElementById('stop').addEventListener('click', 
+   ending
+)
+
+
+    </script>
+</body>
+</html>

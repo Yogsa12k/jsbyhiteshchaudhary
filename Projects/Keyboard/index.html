@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Document</title>
+    <style>
+        .con{
+            display:flex;
+            align-items: center;
+            justify-content: center;
+            height:80vh;
+        }
+    </style>
+</head>
+<body style="background-color: #331311; color:white;">
+    <h2>press any key</h2>
+    <div class="con">
+
+        <div id="insert">    
+        </div>
+    </div>
+<h5>key code is outdated</h5>
+    <script>
+        let insert = document.getElementById('insert');
+
+        window.addEventListener('keydown' , (e) => {
+            insert.innerHTML = `<div id='insert'> 
+        <table>
+        <tr>
+        <th>key</th>
+        <th>keycode</th>
+        <th>code</th>
+        </tr>
+        <tr>
+        <td>${e.key}</td>
+        <td>${e.keycode}</td>
+        <td>${e.code}</td>
+        </tr>
+        </table>
+        </div>`
+                 
+        } )
+    </script>
+</body>
+</html>
